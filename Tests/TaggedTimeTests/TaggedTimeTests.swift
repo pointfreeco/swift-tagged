@@ -17,6 +17,11 @@ final class TaggedTimeTests: XCTestCase {
     XCTAssertEqual(12.0, milliseconds.timeInterval)
   }
 
+  func testFloatMillisecondsToTimeInterval() {
+    let milliseconds: Milliseconds<Float> = 12000
+    XCTAssertEqual(12.0, milliseconds.timeInterval)
+  }
+
   func testMillisecondsToDate() {
     let milliseconds: Milliseconds<Int> = 12000
     XCTAssertEqual(Date(timeIntervalSince1970: 12), milliseconds.date)

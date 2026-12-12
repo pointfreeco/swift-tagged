@@ -20,12 +20,7 @@ extension Tagged where Tag == MillisecondsTag, RawValue: BinaryFloatingPoint {
 
   /// Converts milliseconds into `TimeInterval`, which is measured in seconds.
   public var timeInterval: TimeInterval {
-    let seconds = seconds.rawValue
-    return TimeInterval(
-      sign: seconds.sign,
-      exponentBitPattern: UInt(seconds.exponentBitPattern),
-      significandBitPattern: UInt64(seconds.significandBitPattern)
-    )
+    TimeInterval(seconds.rawValue)
   }
 
   /// Converts milliseconds into `Date`, which is measured in seconds.
